@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio HEINRICH Leny</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+		
+		html, body { 
+			overscroll-behavior: none;
+			height: 100%; 
+		}
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #858585;
+            color: #333;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .burger {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            width: 35px;
+            height: 25px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+        .burger div {
+            width: 100%;
+            height: 5px;
+            background: white;
+            margin: 6px 0;
+        }
+
+         .side-menu {
+            position: fixed;
+            top: 0;
+            left: -250px;
+            width: 250px;
+            height: 100%;
+            background: #1e1e1e;
+            padding-top: 80px;
+            transition: 0.4s;
+            z-index: 1000;
+        }
+
+        .side-menu a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+        }
+
+        .side-menu a:hover {
+            background: #333;
+        }
+
+        .menu-open {
+            left: 0;
+        }
+
+        header {
+			background: #1e1e1e;
+			color: white;
+			padding: 80px 20px;
+			text-align: center;
+			position: relative;
+			overflow: hidden;
+		}
+
+        header::before {
+			content: "";
+			position: absolute;
+			top: 0; 
+			left: 0;
+			width: 100%;
+			height: 100%;
+			background-image: url('data:image/svg+xml;utf8,\
+		<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 200" preserveAspectRatio="none">\
+		<path d="M0 100 Q150 20 300 140 T600 60 T900 160 T1200 100" stroke="white" stroke-width="3" fill="transparent"/>\
+		<path d="M0 120 Q200 10 400 150 T800 50 T1000 170 T1200 120" stroke="white" stroke-width="2.5" fill="transparent"/>\
+		<path d="M0 80 Q100 50 250 120 T500 40 T900 130 T1200 90" stroke="white" stroke-width="2" fill="transparent"/>\
+		</svg>');
+			background-repeat: no-repeat;
+			background-size: 100% 100%;
+			opacity: 0.5;
+			pointer-events: none;
+			z-index: 0;
+		}
+
+        header h1 {
+            margin: 0;
+            font-size: 3rem;
+        }
+
+        .section {
+            padding: 40px 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* LAYOUT GLOBAL */
+        .content-layout {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            gap: 30px;
+        }
+
+        /* COLONNE IMAGES */
+        .left-images {
+            display: flex;
+            flex-direction: column;
+            width: 200px;
+        }
+
+        .left-images img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .left-images img:last-child {
+            margin-top: auto;
+        }
+
+        /* CARTES */
+        #contact {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .project-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        /* VIDÉO */
+        .right-video video {
+            width: 300px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+       footer {
+            position: relative;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+            background: #1e1e1e;
+            color: white;
+            margin-top: 40px;
+        }
+
+        footer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 90" preserveAspectRatio="none"><path d="M0 100 Q150 20 300 140 T600 60 T900 160 T1200 100" stroke="white" stroke-width="3" fill="transparent"/><path d="M0 120 Q200 10 400 150 T800 50 T1000 170 T1200 120" stroke="white" stroke-width="2.5" fill="transparent"/><path d="M0 80 Q100 50 250 120 T500 40 T900 130 T1200 90" stroke="white" stroke-width="2" fill="transparent"/></svg>');
+            background-repeat: no-repeat;
+            background-size: 100% 100%;
+            opacity: 0.5;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .footer-left,
+        .footer-center,
+        .footer-right {
+            width: 33%;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-left {
+            text-align: left;
+        }
+
+        .footer-right {
+            text-align: right;
+        }
+
+
+        /* Responsive pour Projet détail */
+        @media (max-width: 968px) {
+            .content-layout {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .left-images {
+                width: 100%;
+                max-width: 400px;
+                flex-direction: row;
+                gap: 15px;
+            }
+
+            .left-images img {
+                width: 48%;
+            }
+
+            .left-images img:last-child {
+                margin-top: 0;
+            }
+
+            #contact {
+                max-width: 100%;
+            }
+
+            .right-video video {
+                width: 100%;
+                max-width: 500px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .section {
+                padding: 30px 15px;
+            }
+
+            .left-images {
+                flex-direction: column;
+            }
+
+            .left-images img {
+                width: 100%;
+            }
+
+            .project-card {
+                padding: 15px;
+            }
+
+            .project-card p {
+                font-size: 0.95rem;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 10px;
+                padding: 15px;
+            }
+
+            .footer-left, .footer-center, .footer-right {
+                width: 100%;
+                text-align: center !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 60px 15px;
+            }
+
+            header h1 {
+                font-size: 1.5rem;
+            }
+
+            .section {
+                padding: 20px 10px;
+            }
+
+            body {
+                padding-bottom: 140px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="burger" id="burger">
+    <div></div>
+    <div></div>
+    <div></div>
+</div>
+
+<nav class="side-menu" id="sideMenu">
+    <a href="index.html">🏠 Accueil</a>
+    <a href="A propos de moi.html">👤 Curriculum vitae</a>
+    <a href="Projets.html">📁 Mes projets</a>
+    <a href="Contacts.html">📬 Contact</a>
+</nav>
+
+<header>
+    <h1>Boite pour imprimante 3D</h1>
+</header>
+
+<div class="section">
+    <div class="content-layout">
+
+        <!-- IMAGES À GAUCHE -->
+        <div class="left-images">
+            <img src="Boite imprimante 3D.png" alt="Boite imprimante 3D">
+            <img src="Photo boite.jpeg" alt="Boite imprimante 3D">
+        </div>
+
+        <!-- CARTES -->
+        <div id="contact">
+            <div class="project-card">
+                <p>
+                    Pour permettre à mon père d’imprimer en toute sécurité des matériaux comme l’ABS ou l’ASA, 
+					j’ai conçu une boîte fermée équipée d’un extracteur d’air. Le projet, basé sur 72 heures de modélisation 3D, 
+					a consisté à optimiser la circulation de l’air autour de l’imprimante tout en créant un design simple et fonctionnel.
+                </p>
+            </div>
+
+            <div class="project-card">
+                <p>
+                    La boîte a été réalisée en plexiglas découpé au jet d’eau, avec des pièces, des équerres et un support de bobine fabriqués en impression 3D. 
+					Lors de l’assemblage, j’ai dû ajouter ces équerres afin de compenser les problèmes de résistance et les écarts entre les plaques de plexiglas. 
+					Cela m’a permis de combiner conception numérique, fabrication additive et ajustements pratiques.
+                </p>
+            </div>
+
+            <div class="project-card">
+                <p>
+                    Le modèle final est adaptable à différents types d’imprimantes et garantit une extraction efficace des vapeurs. 
+					Ce projet m’a permis de renforcer mes compétences en modélisation 3D tout en répondant à un besoin concret et personnel.
+                </p>
+            </div>
+        </div>
+
+        <!-- VIDÉO -->
+        <div class="right-video">
+            <video src="Video Boite.mp4" controls></video>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    <div class="footer-left">📧 heinrichleny@gmail.com</div>
+    <div class="footer-center">💼 linkedin.com/in/tonprofil</div>
+    <div class="footer-right">📞 07 69 99 71 83</div>
+</footer>
+
+<script>
+    const burger = document.getElementById("burger");
+    const menu = document.getElementById("sideMenu");
+
+    burger.addEventListener("click", () => {
+        menu.classList.toggle("menu-open");
+    });
+</script>
+
+</body>
+</html>
+
+

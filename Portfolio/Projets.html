@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio HEINRICH Leny</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+			overscroll-behavior: none;
+            height: 100%;
+            margin: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #858585;
+            color: #333;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* ⚡ Menu burger */
+        .burger {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            width: 35px;
+            height: 25px;
+            cursor: pointer;
+            z-index: 1001;
+        }
+        .burger div {
+            width: 100%;
+            height: 5px;
+            background: white;
+            margin: 6px 0;
+            transition: 0.3s;
+        }
+
+        /* ⚡ Menu latéral */
+        .side-menu {
+            position: fixed;
+            top: 0;
+            left: -250px;
+            width: 250px;
+            height: 100%;
+            background: #1e1e1e;
+            padding-top: 80px;
+            transition: 0.4s;
+            z-index: 1000;
+        }
+
+        .side-menu a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+        }
+
+        .side-menu a:hover {
+            background: #333;
+        }
+
+        /* Ouverture menu */
+        .menu-open {
+            left: 0;
+        }
+
+        /* Animation burger en croix lorsque ouvert */
+        .burger.open div:nth-child(1) {
+            transform: rotate(45deg) translate(8px, 8px);
+        }
+        .burger.open div:nth-child(2) {
+            opacity: 0;
+        }
+        .burger.open div:nth-child(3) {
+            transform: rotate(-45deg) translate(8px, -8px);
+        }
+
+        /* Wrapper pour le contenu principal */
+        .main-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: #1e1e1e;
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0; 
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,\
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 200" preserveAspectRatio="none">\
+        <path d="M0 100 Q150 20 300 140 T600 60 T900 160 T1200 100" stroke="white" stroke-width="3" fill="transparent"/>\
+        <path d="M0 120 Q200 10 400 150 T800 50 T1000 170 T1200 120" stroke="white" stroke-width="2.5" fill="transparent"/>\
+        <path d="M0 80 Q100 50 250 120 T500 40 T900 130 T1200 90" stroke="white" stroke-width="2" fill="transparent"/>\
+        </svg>');
+            background-repeat: no-repeat;
+            background-size: 100% 100%;
+            opacity: 0.5;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 3rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section {
+            padding: 40px 20px;
+            max-width: 900px;
+            margin: auto;
+            flex: 1;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .projects {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+
+        .project-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .project-card a {
+            display: block;
+        }
+
+        .project-card h3 {
+            margin-top: 15px;
+            margin-bottom: 10px;
+        }
+
+        .project-card p {
+            margin-top: auto;
+        }
+
+        .project-card img {
+            width: 100%;
+            border-radius: 10px;
+            display: block;
+            transition: transform .2s;
+        }
+
+        .project-card img:hover {
+            transform: scale(1.05);
+        }
+
+        footer {
+            position: relative;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+            background: #1e1e1e;
+            color: white;
+            margin-top: auto;
+        }
+
+        footer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 200" preserveAspectRatio="none"><path d="M0 100 Q150 20 300 140 T600 60 T900 160 T1200 100" stroke="white" stroke-width="3" fill="transparent"/><path d="M0 120 Q200 10 400 150 T800 50 T1000 170 T1200 120" stroke="white" stroke-width="2.5" fill="transparent"/><path d="M0 80 Q100 50 250 120 T500 40 T900 130 T1200 90" stroke="white" stroke-width="2" fill="transparent"/></svg>');
+            background-repeat: no-repeat;
+            background-size: 100% 100%;
+            opacity: 0.5;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .footer-left,
+        .footer-center,
+        .footer-right {
+            width: 33%;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-left {
+            text-align: left;
+        }
+
+        .footer-right {
+            text-align: right;
+        }
+
+
+        /* Responsive pour Projets */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.5rem;
+            }
+
+            .section {
+                padding: 30px 15px;
+            }
+
+            .projects {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .project-card {
+                max-width: 100%;
+            }
+
+            .project-card h3 {
+                font-size: 1.3rem;
+            }
+
+            .project-card p {
+                font-size: 0.95rem;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 10px;
+                padding: 15px;
+            }
+
+            .footer-left, .footer-center, .footer-right {
+                width: 100%;
+                text-align: center !important;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 60px 15px;
+            }
+
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .section {
+                padding: 20px 10px;
+            }
+
+            .project-card {
+                padding: 15px;
+            }
+
+            .project-card h3 {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 🟦 Icône burger -->
+    <div class="burger" id="burger">
+        <div></div>
+        <div></div>
+        <div></div>
+    </div>
+
+    <!-- 🟦 Menu latéral -->
+    <nav class="side-menu" id="sideMenu">
+        <a href="index.html#apropos">🏠 Accueil</a>
+        <a href="A%20propos%20de%20moi.html">👤 Curriculum vitae</a>
+        <a href="Projets.html">📁 Mes projets</a>
+        <a href="Contacts.html">📬 Contact</a>
+    </nav>
+
+    <div class="main-wrapper">
+        <!-- 🟦 Header -->
+        <header id="accueil">
+            <h1>Mes projets</h1>
+        </header>
+
+        <!-- 🟦 Projets -->
+        <div class="section" id="projets">
+            <div class="projects">
+                <div class="project-card">
+                    <a href="Projet%201.html">
+                        <img src="Boite imprimante 3D.png" alt="Projet 1">
+                    </a>
+                    <h3>Boite pour imprimante 3D</h3>
+                    <p>Boite permettant d'imprimer des matériaux avec des vapeurs toxiques (ABS, ASA…) en sécurité.</p>
+                </div>
+
+                <div class="project-card">
+                    <img src="https://via.placeholder.com/400x200" alt="Projet 2">
+                    <h3>Projet 2</h3>
+                    <p>Description rapide du projet.</p>
+                </div>
+
+                <div class="project-card">
+                    <img src="https://via.placeholder.com/400x200" alt="Projet 3">
+                    <h3>Projet 3</h3>
+                    <p>Description rapide du projet.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 🟦 Footer -->
+        <footer>
+            <div class="footer-left">📧 heinrichleny@gmail.com</div>
+            <div class="footer-center">💼 linkedin.com/in/tonprofil</div>
+            <div class="footer-right">📞 07 69 99 71 83</div>
+        </footer>
+    </div>
+    
+    <script>
+        const burger = document.getElementById("burger");
+        const menu = document.getElementById("sideMenu");
+
+        burger.addEventListener("click", () => {
+            burger.classList.toggle("open");
+            menu.classList.toggle("menu-open");
+        });
+
+        // Fermer le menu en cliquant sur un lien
+        document.querySelectorAll(".side-menu a").forEach(link => {
+            link.addEventListener("click", () => {
+                burger.classList.remove("open");
+                menu.classList.remove("menu-open");
+            });
+        });
+    </script>
+
+</body>
+</html>
